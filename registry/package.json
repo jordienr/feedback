@@ -1,0 +1,45 @@
+{
+  "name": "@zenfeedback/feedback",
+  "version": "1.0.0",
+  "description": "A flexible feedback component for shadcn/ui with customizable options and event handling",
+  "main": "components/ui/feedback.tsx",
+  "types": "components/ui/feedback.tsx",
+  "files": [
+    "components/ui/feedback.tsx",
+    "components/ui/feedback.json"
+  ],
+  "keywords": [
+    "react",
+    "component",
+    "feedback",
+    "shadcn",
+    "ui",
+    "typescript",
+    "tailwind"
+  ],
+  "author": "Your Name",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/zenfeedback"
+  },
+  "homepage": "https://zenfeedback.vercel.app",
+  "bugs": {
+    "url": "https://github.com/your-username/zenfeedback/issues"
+  },
+  "peerDependencies": {
+    "react": ">=16.8.0",
+    "react-dom": ">=16.8.0"
+  },
+  "dependencies": {
+    "class-variance-authority": "^0.7.0",
+    "clsx": "^2.0.0",
+    "tailwind-merge": "^2.0.0",
+    "lucide-react": "^0.400.0"
+  },
+  "devDependencies": {
+    "@types/react": "^18.0.0",
+    "@types/react-dom": "^18.0.0",
+    "typescript": "^5.0.0"
+  }
+}
