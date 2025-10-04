@@ -1,36 +1,136 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# ZenFeedback Component
 
-## Getting Started
+A beautiful, accessible feedback component for React applications, inspired by Vercel's feedback system.
 
-First, run the development server:
+## Features
+
+- 🐛 **Three feedback types**: Issue, Idea, and Other
+- 📧 **Optional email collection**: Users can optionally provide their email
+- ♿ **Fully accessible**: Built with ARIA labels and keyboard navigation
+- 🌙 **Dark mode support**: Automatically adapts to your theme
+- 🎨 **Customizable**: Easy to style and customize
+- 📱 **Responsive**: Works great on all screen sizes
+- 🔧 **TypeScript support**: Full type definitions included
+
+## Installation
+
+This component is designed to work with shadcn/ui. To install it:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npx shadcn@latest add https://raw.githubusercontent.com/your-username/zenfeedback/main/registry/feedback.json
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Usage
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### Basic Usage
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```tsx
+import { Feedback, FeedbackData } from "@/components/ui/feedback"
 
-## Learn More
+function App() {
+  const handleSubmit = (data: FeedbackData) => {
+    console.log("Feedback submitted:", data)
+    // Handle the feedback data
+  }
 
-To learn more about Next.js, take a look at the following resources:
+  const handleChange = (data: Partial<FeedbackData>) => {
+    console.log("Feedback changed:", data)
+    // Handle real-time changes
+  }
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+  return (
+    <Feedback
+      onSubmit={handleSubmit}
+      onChange={handleChange}
+    />
+  )
+}
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+### Advanced Usage
 
-## Deploy on Vercel
+```tsx
+<Feedback
+  placeholder="What's on your mind?"
+  submitText="Send Feedback"
+  disabled={false}
+  onSubmit={handleSubmit}
+  onChange={handleChange}
+  className="max-w-lg"
+/>
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Props
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Prop | Type | Default | Description |
+|------|------|---------|-------------|
+| `onSubmit` | `(data: FeedbackData) => void` | - | Callback when feedback is submitted |
+| `onChange` | `(data: Partial<FeedbackData>) => void` | - | Callback when feedback data changes |
+| `placeholder` | `string` | `"What's on your mind?"` | Placeholder text for message input |
+| `submitText` | `string` | `"Send feedback"` | Text for submit button |
+| `disabled` | `boolean` | `false` | Disable the entire component |
+| `className` | `string` | - | Additional CSS classes |
+
+## Data Structure
+
+The component uses the following data structure:
+
+```typescript
+interface FeedbackData {
+  type: "issue" | "idea" | "other"
+  message: string
+  email?: string
+}
+```
+
+## Styling
+
+The component uses Tailwind CSS classes and follows the shadcn/ui design system. It automatically adapts to your theme colors and supports both light and dark modes.
+
+## Accessibility
+
+- All form elements have proper labels
+- Keyboard navigation is fully supported
+- Screen reader friendly
+- Focus management is handled properly
+- ARIA attributes are included where needed
+
+## Examples
+
+### Issue Report
+```tsx
+<Feedback
+  placeholder="Describe the issue you're experiencing..."
+  submitText="Report Issue"
+  onSubmit={(data) => {
+    if (data.type === "issue") {
+      // Handle issue reporting
+    }
+  }}
+/>
+```
+
+### Feature Request
+```tsx
+<Feedback
+  placeholder="What feature would you like to see?"
+  submitText="Request Feature"
+  onSubmit={(data) => {
+    if (data.type === "idea") {
+      // Handle feature requests
+    }
+  }}
+/>
+```
+
+## Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+## License
+
+MIT License - see LICENSE file for details.
+
+## Demo
+
+Visit our [demo site](https://zenfeedback-demo.vercel.app) to see the component in action.

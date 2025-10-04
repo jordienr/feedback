@@ -1,0 +1,41 @@
+{
+  "name": "zenfeedback",
+  "version": "1.0.0",
+  "description": "A beautiful, accessible feedback component for React applications",
+  "main": "registry/feedback.json",
+  "files": [
+    "registry/",
+    "components/",
+    "lib/",
+    "README.md"
+  ],
+  "keywords": [
+    "react",
+    "component",
+    "feedback",
+    "form",
+    "ui",
+    "accessible",
+    "shadcn",
+    "tailwind"
+  ],
+  "author": "ZenFeedback",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-username/zenfeedback.git"
+  },
+  "homepage": "https://zenfeedback-demo.vercel.app",
+  "bugs": {
+    "url": "https://github.com/your-username/zenfeedback/issues"
+  },
+  "peerDependencies": {
+    "react": ">=16.8.0",
+    "react-dom": ">=16.8.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "@types/react": "^18.0.0",
+    "@types/react-dom": "^18.0.0"
+  }
+}
